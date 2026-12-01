@@ -2,5 +2,21 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "dependencyDashboard": true,
+  "packageRules": [
+    {
+      "description": "Minor, patch and digest updates: one grouped PR, opened after approval on the Dependency Dashboard",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin"],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-minor-patch",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Major updates: one PR per dependency, opened after approval on the Dependency Dashboard",
+      "matchUpdateTypes": ["major"],
+      "groupName": null,
+      "dependencyDashboardApproval": true
+    }
   ]
 }

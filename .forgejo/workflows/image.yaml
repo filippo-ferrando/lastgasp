@@ -1,0 +1,65 @@
+name: Image Tests
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "**.go"
+      - "go.mod"
+      - "go.sum"
+      - "cmd/**"
+      - "internal/**"
+      - "deploy/**"
+      - "examples/**"
+      - "Makefile"
+      - "Dockerfile"
+      - "compose.yaml"
+      - ".forgejo/workflows/ci.yaml"
+      - "!**.md"
+  pull_request:
+    paths:
+      - "**.go"
+      - "go.mod"
+      - "go.sum"
+      - "cmd/**"
+      - "internal/**"
+      - "deploy/**"
+      - "examples/**"
+      - "Makefile"
+      - "Dockerfile"
+      - "compose.yaml"
+      - ".forgejo/workflows/ci.yaml"
+      - "!**.md"
+  workflow_dispatch:
+
+jobs:
+  trivy:
+    runs-on: docker
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Docker CLI
+        run: |
+          curl -fsSL https://get.docker.com | sh
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Images
+        run: |
+          make image
+          make image-agent
+          make image-agent-journal
+
+      - name: Run Trivy on Images
+        run: |
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+          for img in lastgasp-server:latest lastgasp-agent:latest lastgasp-agent-journal:latest; do
+            echo "=== Scanning $img ==="
+            trivy image \
+              --scanners vuln \
+              --severity HIGH,CRITICAL \
+              --ignore-unfixed \
+              --exit-code 1 \
+              "$img"
+          done

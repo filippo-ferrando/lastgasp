@@ -10,8 +10,8 @@ RUN go mod download
 COPY cmd ./cmd
 COPY internal ./internal
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath \
-    -ldflags="-s -w -X lastgasp/internal/version.Version=${VERSION}" -o /out/ ./cmd/lastgasp-server ./cmd/lastgasp-agent \
- && mkdir -p /out/data
+  -ldflags="-s -w -X lastgasp/internal/version.Version=${VERSION}" -o /out/ ./cmd/lastgasp-server ./cmd/lastgasp-agent \
+  && mkdir -p /out/data
 
 # The agent runs as root: it reads /dev/kmsg and locks its memory. Kubernetes runs it from deploy/helm.
 FROM gcr.io/distroless/static-debian12 AS agent
@@ -21,7 +21,7 @@ ENTRYPOINT ["/usr/local/sbin/lastgasp-agent"]
 # The agent with journalctl, for -journal in Kubernetes. journalctl must read the journal files of the node,
 # so it must be as new as the systemd of the nodes. Debian 13 has systemd 257.
 FROM debian:13-slim AS agent-journal
-RUN apt-get update && apt-get install -y --no-install-recommends systemd && rm -rf /var/lib/apt/lists/*
+RUN apt-get update -y && apt-get upgrade -y && apt-get install -y --no-install-recommends systemd && rm -rf /var/lib/apt/lists/*
 COPY --from=build /out/lastgasp-agent /usr/local/sbin/lastgasp-agent
 ENTRYPOINT ["/usr/local/sbin/lastgasp-agent"]
 

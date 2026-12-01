@@ -18,20 +18,6 @@ on:
       - "compose.yaml"
       - ".forgejo/workflows/ci.yaml"
       - "!**.md"
-  pull_request:
-    paths:
-      - "**.go"
-      - "go.mod"
-      - "go.sum"
-      - "cmd/**"
-      - "internal/**"
-      - "deploy/**"
-      - "examples/**"
-      - "Makefile"
-      - "Dockerfile"
-      - "compose.yaml"
-      - ".forgejo/workflows/ci.yaml"
-      - "!**.md"
 
 permissions:
   contents: read

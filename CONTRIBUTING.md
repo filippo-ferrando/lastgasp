@@ -37,7 +37,7 @@ make test       # Go tests with the race detector, plus the install script, exam
 The PostgreSQL tests run when `LASTGASP_TEST_PG` points at a database:
 
 ```sh
-docker run -d --rm --name pg -e POSTGRES_PASSWORD=test -p 127.0.0.1:55432:5432 postgres:17-alpine
+docker run -d --rm --name pg -e POSTGRES_PASSWORD=test -p 127.0.0.1:55432:5432 postgres:19-alpine
 LASTGASP_TEST_PG='postgres://postgres:test@127.0.0.1:55432/postgres?sslmode=disable' go test ./internal/store/
 ```
 

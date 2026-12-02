@@ -17,6 +17,11 @@ for f in examples/*/compose.yaml; do
 	done
 done
 
+# PostgreSQL 18+ images keep the data under /var/lib/postgresql and refuse a mount at .../data.
+for f in compose.yaml examples/*/compose.yaml; do
+	if grep -q 'postgresql/data' "$f"; then fail "$f: mount the PostgreSQL volume at /var/lib/postgresql"; fi
+done
+
 if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
 	for f in examples/*/compose.yaml; do
 		d=$(dirname "$f")

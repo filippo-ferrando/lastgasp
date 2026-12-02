@@ -131,7 +131,7 @@ jobs:
 
       # The Dockerfile cross compiles in its build stage, so arm64 needs no emulation.
       - name: Build and push server image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile
@@ -143,7 +143,7 @@ jobs:
           tags: ${{ steps.tags.outputs.server }}
 
       - name: Build and push agent image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile
@@ -155,7 +155,7 @@ jobs:
           tags: ${{ steps.tags.outputs.agent }}
 
       - name: Build and push agent image with journalctl
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile

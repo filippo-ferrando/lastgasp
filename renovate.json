@@ -9,16 +9,43 @@
   "packageRules": [
     {
       "description": "Minor, patch and digest updates: one grouped PR, opened after approval on the Dependency Dashboard",
-      "matchUpdateTypes": ["minor", "patch", "digest", "pin"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin"
+      ],
       "groupName": "all non-major dependencies",
       "groupSlug": "all-minor-patch",
       "dependencyDashboardApproval": true
     },
     {
       "description": "Major updates: one PR per dependency, opened after approval on the Dependency Dashboard",
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "groupName": null,
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "upload-artifact v4+ needs GitHub's artifact backend, which Forgejo Actions doesn't provide",
+      "matchPackageNames": [
+        "actions/upload-artifact"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "download-artifact v4+ needs GitHub's artifact backend, which Forgejo Actions doesn't provide",
+      "matchPackageNames": [
+        "actions/download-artifact"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
     }
   ]
 }

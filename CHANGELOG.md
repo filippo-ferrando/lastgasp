@@ -21,6 +21,26 @@ and rename it to the version when cutting a release.
   changes are skipped.
 - The release notes are the changelog section of the tag, followed by the install line and the
   image and chart names.
+- The compose files run PostgreSQL 19 instead of 17, with the volume at `/var/lib/postgresql`
+  as the PostgreSQL 18+ images expect.
+
+### Upgrade
+
+- PostgreSQL 19 can not open the data of PostgreSQL 17, and its image refuses to start with the
+  old `/var/lib/postgresql/data` volume. Compose setups move the data with a dump, from the
+  directory of the compose file:
+
+  ```sh
+  docker compose exec -T db pg_dump -Fc -U lastgasp lastgasp > lastgasp.dump  # old files, still running
+  docker compose down
+  docker volume rm "$(basename "$PWD")_pgdata"   # or the name shown by docker volume ls
+  # update compose.yaml, then:
+  docker compose up -d db
+  docker compose exec -T db pg_restore -U lastgasp -d lastgasp < lastgasp.dump
+  docker compose up -d
+  ```
+
+  To stay on PostgreSQL 17, keep the old `image` and volume lines.
 
 ## [0.2.1] - 2026-11-11
 

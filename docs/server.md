@@ -120,7 +120,7 @@ docker run --rm lastgasp-server -version
 
 ## Run with Docker Compose and PostgreSQL
 
-`compose.yaml` runs the server with PostgreSQL 17:
+`compose.yaml` runs the server with PostgreSQL 19:
 
 ```sh
 cp .env.example .env          # set POSTGRES_PASSWORD

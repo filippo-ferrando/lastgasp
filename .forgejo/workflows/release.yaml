@@ -101,7 +101,7 @@ jobs:
           curl -fsSL https://get.docker.com | sh
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Login to Forgejo registry
         run: |
